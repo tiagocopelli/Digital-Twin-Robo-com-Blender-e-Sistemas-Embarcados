@@ -10,18 +10,20 @@ Projeto final da Residência Tecnológica em Desenvolvimento de Software Embarca
 
 ## Como o braço e a cena se comunicam
 
+[Arquitetura e sete tarefas do FreeRTOS](docs/arquitetura.md) · [Protocolo UDP e diagnóstico](docs/conexao.md#protocolo-udp)
+
 ```mermaid
 flowchart TD
   A["Blender • painel Robô"] -->|"Comandos UDP • 8888"| B["Pico W • FreeRTOS"]
-  B -->|"Estado UDP • 8889"| A
+  B -->|"Comando local • retorno UDP 8889"| A
   C["BitControl • PCF8575"] --> B
-  D["MPU6050 • gestos"] --> B
+  D["MPU6050 • inclinação"] --> B
   B --> E["PCA9685 • três servos"]
   F["VL53L0X • distância"] --> B
   B --> G["ST7920 • visor local"]
 ```
 
-O firmware organiza a rede, os servos, o visor, os botões, o sensor de distância, o giroscópio e a UART em sete tarefas. Uma fila concentra comandos e os mutexes coordenam o acesso aos recursos compartilhados. O estado que o Blender recebe representa os ângulos informados pelo controlador. O projeto não documenta encoders para medir a posição mecânica real de cada junta.
+O firmware organiza a rede, os servos, o visor, os botões, o sensor de distância, o controle gestual e a UART em sete tarefas. Uma fila concentra comandos e os mutexes coordenam o acesso aos recursos compartilhados. O estado que o Blender recebe representa os ângulos informados pelo controlador. O projeto não documenta encoders para medir a posição mecânica real de cada junta.
 
 | Montagem da bancada | Cena e painel do Blender |
 | --- | --- |
@@ -33,8 +35,8 @@ O firmware organiza a rede, os servos, o visor, os botões, o sensor de distânc
 | --- | --- |
 | Painel Robô no Blender | Ajusta as três juntas e envia os ângulos à placa. |
 | Botões do BitControl | Amarelo controla o servo 1, azul o 2 e vermelho o 3. O botão superior soma 5° e o inferior subtrai 5°. |
-| Botão A da BitDogLab | Habilita o controle gestual. Os eixos X e Y do MPU6050 controlam os servos 1 e 2. |
-| UART | Permite enviar comandos locais sem depender do Wi-Fi, conforme o relatório. |
+| Botão A da BitDogLab | Alterna os modos manual e gestual. Cada comando gestual varia o servo 1 e fixa o servo 2 em 90°. |
+| UART | Permite consultar o estado e enviar comandos locais. Veja os [comandos da UART1](docs/arquitetura.md#consulta-por-uart1). |
 
 A garra física não foi instalada e o teclado matricial não é usado nesta montagem. O protocolo mantém um quarto campo para a garra.
 

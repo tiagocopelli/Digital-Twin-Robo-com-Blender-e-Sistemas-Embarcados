@@ -38,7 +38,9 @@ O arquivo de gravação esperado é build/bitdoglab.uf2. Não publique o UF2 ou 
 | PCF8575 | 0x27, botões físicos |
 | MPU6050 | 0x68, controle gestual |
 
-Na UART1, envie STATUS seguido de uma quebra de linha para consultar ângulos, distância e estado do giroscópio. A tarefa também reconhece SET, GYRO_ON e GYRO_OFF. Os ângulos informados são estados do controlador, sem leitura de posição por encoder.
+Na UART1, envie `STATUS` seguido apenas de retorno de carro (`CR`) para consultar ângulos, distância e estado do giroscópio. A tarefa também reconhece SET, GYRO_ON e GYRO_OFF. Os ângulos informados são estados do controlador, sem leitura de posição por encoder.
+
+[Ver comandos UART e funcionamento das tarefas](../docs/arquitetura.md#consulta-por-uart1)
 
 ## Escopo
 
